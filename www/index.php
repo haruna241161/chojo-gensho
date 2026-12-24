@@ -49,9 +49,9 @@ $members = [
         </div>
       </section>
 
-      <section class="concept">
+      <section class="concept section">
         <span class="concept_light" aria-hidden="true"></span>
-        <div class="concept_inner section-inner">
+        <div class="section-inner section-content">
           <h2><span>これは音楽か、</span><span>それとも4人が起こす</span><span>奇異な現象か。</span></h2>
           <div class="concept_text">
             <p>千葉デザイナー学院・音楽サークル発の4人組バンド。飛び抜けて珍妙なリーダー・YANOKEIを中心に、純粋に音楽を愛するクセの強い4人が集結した。既存の楽曲への深いリスペクトを軸に、予測不能なアプローチと奇異なセンス、そして圧倒的な熱量で音をかき鳴らす。</p>
@@ -60,15 +60,15 @@ $members = [
         </div>
       </section>
 
-      <section class="member">
-        <div class="member_inner section-inner">
+      <section class="member section">
+        <div class="section-inner">
 
           <?php
           $head_en = 'member'; $head_jp = 'メンバー';
           include $dir . 'assets/php/components/head-section.php';
           ?>
 
-          <div class="member_content">
+          <div class="section-content">
 
             <ul class="member_list">
 
@@ -102,15 +102,15 @@ $members = [
         </div>
       </section>
 
-      <section class="setlist">
-        <div class="setlist_inner section-inner">
+      <section class="setlist section">
+        <div class="section-inner">
 
           <?php
           $head_en = 'setlist'; $head_jp = '演奏曲';
           include $dir . 'assets/php/components/head-section.php';
           ?>
 
-          <ul class="setlist_content">
+          <ul class="section-content">
             <li>
               <time datetime="2026-10-03">2026.10.03 sat - 04 sun</time>
               <h3>チバコレ2026</h3>
@@ -130,23 +130,23 @@ $members = [
 
       <?php include $dir . 'assets/php/components/section-live.php'; ?>
 
-      <section class="activity">
-        <div class="activity_inner section-inner">
+      <section class="activity section">
+        <div class="section-inner">
 
           <?php
           $head_en = 'activity'; $head_jp = '活動記録';
           include $dir . 'assets/php/components/head-section.php';
           ?>
 
-          <div class="activity_content">
-            <ul>
+          <div class="section-content">
+            <ul class="activity_list">
 
               <li>
                 <a href="#">
-                  <div class="activity_thumb">
+                  <div class="card-thumb">
                     <img src="<?= $dir; ?>assets/images/activity/thumb_play_01.webp" alt="現役千葉デ生として最後の学園祭ステージ" loading="lazy" width="1000" height="667">
                   </div>
-                  <div class="activity_info">
+                  <div class="activity_list_info">
                     <time datetime="2026-10-03">2026.10.03 sat - 2026.10.04 sun</time>
                     <h3>現役千葉デ生として最後の学園祭ステージ</h3>
                   </div>
@@ -155,10 +155,10 @@ $members = [
 
               <li>
                 <a href="#">
-                  <div class="activity_thumb">
+                  <div class="card-thumb">
                     <img src="<?= $dir; ?>assets/images/activity/thumb_studio_01.webp" alt="スタジオ練" loading="lazy" width="1000" height="563">
                   </div>
-                  <div class="activity_info">
+                  <div class="activity_list_info">
                     <time datetime="2026-10-22">2026.10.22 thu</time>
                     <h3>スタジオ練</h3>
                   </div>
@@ -167,10 +167,10 @@ $members = [
 
               <li>
                 <a href="#">
-                  <div class="activity_thumb">
+                  <div class="card-thumb">
                     <img src="<?= $dir; ?>assets/images/activity/thumb_daily_01.webp" alt="遅ればせながら学園祭の打ち上げ" loading="lazy" width="1000" height="667">
                   </div>
-                  <div class="activity_info">
+                  <div class="activity_list_info">
                     <time datetime="2026-11-13">2026.11.13 fri</time>
                     <h3>遅ればせながら学園祭の打ち上げ</h3>
                   </div>
@@ -186,15 +186,15 @@ $members = [
         </div>
       </section>
 
-      <section class="news">
-        <div class="news_inner section-inner">
+      <section class="news section">
+        <div class="section-inner">
 
           <?php
           $head_en = 'news'; $head_jp = '最新情報';
           include $dir . 'assets/php/components/head-section.php';
           ?>
 
-          <div class="news_content">
+          <div class="section-content">
             <ul>
               <li>
                 <time datetime="2026-10-06">2026.10.06 tue</time>

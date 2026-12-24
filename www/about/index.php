@@ -28,15 +28,15 @@ $current = 'about';
       include_once $dir . 'assets/php/components/head-page.php';
       ?>
 
-      <section class="member">
-        <div class="member_inner section-inner">
+      <section class="member section">
+        <div class="section-inner">
 
           <?php
           $head_en = 'member'; $head_jp = 'メンバー';
           include $dir . 'assets/php/components/head-section.php';
           ?>
 
-          <div class="member_content">
+          <div class="section-content">
             <?php include $dir . 'assets/php/components/card-member.php'; ?>
 
             <div class="member_tabs">
@@ -54,15 +54,15 @@ $current = 'about';
         </div>
       </section>
 
-      <section class="sounds">
-        <div class="sounds_inner section-inner">
+      <section class="sounds section">
+        <div class="section-inner">
           <?php
           $head_en = 'sounds'; $head_jp = '音づくり';
           include $dir . 'assets/php/components/head-section.php';
           ?>
 
           <div class="sounds_content">
-            <div class="swiper js-sounds">
+            <div class="swiper" id="js-sounds">
               <ul class="swiper-wrapper">
                 <?php for ($n = 1; $n <= 4; $n++): ?>
                   <li class="swiper-slide">
@@ -83,8 +83,8 @@ $current = 'about';
         </div>
       </section>
 
-      <section class="history">
-        <div class="history_inner section-inner">
+      <section class="history section">
+        <div class="section-inner">
 
           <?php
           $head_en = 'history'; $head_jp = '活動史';
@@ -113,10 +113,10 @@ $current = 'about';
           ];
           ?>
 
-          <div class="history_content">
+          <div class="section-content">
             <ul>
               <?php foreach ($histories as $year => $history): ?>
-                <li class="history_item<?= $year === array_key_first($histories) ? ' is-show' : ''; ?>">
+                <li class="history_item<?= $year === array_key_first($histories) ? ' is-active' : ''; ?>">
 
                   <div class="history_item_top">
                     <div class="history_item_img">
