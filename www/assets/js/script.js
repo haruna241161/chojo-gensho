@@ -531,8 +531,8 @@ function initHistory() {
 }
 
 // ACTIVITYページ
-function initActivityMore() {   // view more：隠れている記事をすべて表示して、ボタンを消す
-  document.querySelectorAll('.activity_more').forEach((btn) => {
+function initViewMore() {   // viewmore：隠れている記事をすべて表示して、ボタンを消す
+  document.querySelectorAll('.viewmore').forEach((btn) => {
     btn.addEventListener('click', () => {
       btn.closest('section').querySelectorAll('.activity_list > li[hidden]').forEach((li) => li.hidden = false);
       btn.remove();
@@ -565,5 +565,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initHistory();
 
   // ACTIVITYページ
-  initActivityMore();
+  initViewMore();
 });
