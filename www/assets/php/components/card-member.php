@@ -24,11 +24,11 @@ $members = [
 ];
 ?>
 
-<div class="member_card">
+<div class="member_panels">
   <?php foreach ($members as $i => $m): ?>
     <?php $sign = $dir . 'assets/php/components/sign-' . $m[0] . '.php'; // 名前.svg ?>
 
-    <div class="member_panel<?= $i ? '' : ' is-show'; ?>" data-member="<?= $m[0] ?>">
+    <div class="member_panel<?= $i ? '' : ' is-active'; ?>" data-member="<?= $m[0] ?>">
       <div class="member_panel_img">
         <img src="<?= $dir ?>assets/images/about/member_<?= $m[0] ?>.webp" alt="<?= $m[0] ?>"
           loading="lazy" width="1080" height="1440">

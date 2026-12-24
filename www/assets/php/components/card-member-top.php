@@ -1,7 +1,7 @@
 <?php // 引数: $member（no / slug / name / part の配列）. ?>
 <li>
   <p class="member_num">No.<?= $member['no']; ?></p>
-  <div class="member_card">
+  <div class="member_panels">
     <div class="member_img">
       <img src="<?= $dir; ?>assets/images/about/member_<?= $member['slug']; ?>.webp"
         alt="<?= $member['slug']; ?>" loading="lazy" width="1080" height="1440">

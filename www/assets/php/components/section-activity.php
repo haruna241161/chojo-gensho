@@ -1,15 +1,12 @@
 <?php
 // 引数: $dir, $id, $jp, $cards（記事の配列）, $limit（最初に表示する件数）
 ?>
-<section class="activity <?= $id; ?>" id="<?= $id; ?>">
-  <div class="<?= $id; ?>_inner section-inner">
+<section class="activity section is-<?= $id; ?>" id="<?= $id; ?>">
+  <div class="section-inner">
 
-    <div class="<?= $id; ?>_content">
+    <div class="section-content">
 
-      <hgroup>
-        <h2><?= $id; ?></h2>
-        <p><?= $jp; ?></p>
-      </hgroup>
+      <hgroup><h2><?= $id; ?></h2><p><?= $jp; ?></p></hgroup>
 
       <ul class="activity_list">
         <?php
@@ -22,8 +19,8 @@
       </ul>
 
       <?php if (count($cards) > $limit): ?>
-        <button type="button" class="viewmore">
-          <?php $plus_class = 'viewmore_plus'; include $dir . 'assets/php/components/icon-plus.php'; ?>
+        <button type="button" class="view-more">
+          <?php $plus_class = 'view-more_plus'; include $dir . 'assets/php/components/icon-plus.php'; ?>
           <span>view more</span>
         </button>
       <?php endif; ?>
