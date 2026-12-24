@@ -1,0 +1,123 @@
+@use 'variables' as *;
+
+section {
+  scroll-margin-top: $header-h;   // headerの高さ分下げる
+  padding: $space-section 0;
+
+  &:last-of-type { padding-bottom: 0; }
+
+  @include pc { scroll-margin-top: $frame-w; }  // 枠の太さ分下げる
+}
+
+.play_content,
+.studio_content,
+.daily_content {
+  padding: 0 $space-inner;
+
+  hgroup {
+    @include flex-row(8px);
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0 0 16px;
+
+    h2 {
+      font-family: $ff-en;
+      font-size: fluid(32px, 48px, $to: $bp-xl);
+      color: $red-500;
+    }
+
+    p {
+      @include flex-row(8px);
+      color: $gray-300;
+      padding: 4px 0 0;   // 見た目上の上下中央にするための記述
+
+      &::before {
+        content: "";
+        width: 40px;
+        height: 1px;
+        background: currentColor;
+        margin: 0 0 4px;  // 見た目上の上下中央にするための記述
+      }
+    }
+  }
+}
+
+.studio { background: $gray-950; }
+
+.activity_list {
+  border: $border-list;
+  margin: 0 0 16px;
+
+  @include pc {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    section.play & { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  li {
+    border-right: $border-list;
+    border-bottom: $border-list;
+    margin: -1px;
+
+    a {
+      @include flex-column(8px);
+      padding: fluid(8px, 16px);
+
+      @include pc { padding: fluid-pc(8px, 16px); }
+
+      @include hover-focus {
+        color: $aqua;
+
+        .activity_list_thumb img {
+          scale: 1.08;
+          filter: grayscale(0);
+        }
+      }
+    }
+  }
+
+  &_info {
+    @include flex-between;
+    font-family: $ff-mono;
+    font-size: $fs-small;
+    width: 100%;
+
+    p:last-of-type { @include flex-row(8px); }
+  }
+
+  &_thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    img {
+      height: 100%;
+      filter: grayscale(1);
+      object-fit: cover;
+      transition: scale $duration-base;
+    }
+  }
+}
+
+.viewmore {
+  @include flex-row(fluid(12px, 16px));
+  font-family: $ff-en;
+  font-weight: 500;
+  font-size: 20px;
+  width: 100%;
+  color: $red-500;
+
+  @include hover-color;
+
+  &_plus {
+    position: relative;
+    width: 40px;
+    padding: 8px;
+  }
+
+  .bracket div {
+    width: 8px;
+    height: 8px;
+  }
+}

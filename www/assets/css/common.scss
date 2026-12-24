@@ -1,0 +1,1059 @@
+@use 'variables' as *;
+
+// 変数
+$cutout-size: fluid(24px, 48px, $to: $bp-xl);
+$cutout-offset: calc(#{$cutout-size} / 2 * -1);
+
+:root {
+  --frame-width: 8px;
+  --logo-size: #{fluid(64px, 160px, $to: $bp-xl)};
+  --header-pad: 16px;
+  --header-h: calc(var(--frame-width) + var(--logo-size) + var(--header-pad) * 2);
+  --space-inner: calc(var(--frame-width) + 6vw);
+  --space-section: #{fluid(40px, 80px)};
+  --space-head: #{fluid(24px, 40px)};
+  --fs-small: #{fluid(14px, 16px)};
+  --fs-button: #{fluid(16px, 20px)};
+  --fs-link-lg: #{fluid(24px, 32px)};
+  --fs-live: #{fluid(32px, 64px)};
+
+  @include tablet { --space-section: #{fluid(80px, 120px, $bp-tb, $bp-xl)}; }
+
+  @include pc {
+    --frame-width: #{fluid-pc(8px, 16px)};
+    --header-pad: #{fluid-pc(40px, 56px)};
+    --space-inner: calc(var(--frame-width) + 4vw);
+    --space-head: #{fluid-pc(40px, 56px)};
+    --fs-small: #{fluid-pc(14px, 16px)};
+    --fs-button: #{fluid-pc(20px, 24px)};
+    --fs-link-lg: #{fluid-pc(24px, 32px)};
+    --fs-live: max(4vw, 64px);
+  }
+}
+
+// アニメーション
+/* offset が大きいほど線が短い(内側の端は固定) */
+@keyframes wave {
+  0%   { stroke-dashoffset: 0.8; }
+  35%  { stroke-dashoffset: 0.25; }
+  65%  { stroke-dashoffset: 0.55; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes marquee-x {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  12%  { transform: translate(-37px, 23px); }
+  25%  { transform: translate(29px, -41px); }
+  37%  { transform: translate(-53px, -17px); }
+  50%  { transform: translate(41px, 47px); }
+  62%  { transform: translate(-19px, -59px); }
+  75%  { transform: translate(61px, 11px); }
+  87%  { transform: translate(-67px, 43px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes flicker-once {
+  33%, 100% { opacity: 1; }
+  0%, 66% { opacity: 0; }
+}
+
+@keyframes flicker-interval {
+  0%, 6%, 12%       { opacity: 0; }
+  3%, 9%, 15%, 100% { opacity: 1; }
+}
+
+@keyframes glitch-skew {
+  0%   { transform: translate(-3px, 1px)  skew(-8deg) scaleX(1.1); }
+  3%   { transform: translate(3px, -1px)  skew(8deg)  scaleX(0.9); }
+  6%   { transform: translate(-2px, -1px) skew(-4deg) scaleX(1.2); }
+  9%   { transform: translate(2px, 1px)   skew(4deg); }
+  12%  { transform: translate(-3px, 0)    skew(-8deg) scaleX(1.1); }
+  15%  { transform: translate(3px, -1px)  skew(8deg)  scaleX(0.85); }
+  18%  { transform: translate(-1px, 1px)  skew(-4deg); }
+  21%  { transform: translate(2px, 0)     skew(4deg)  scaleX(1.15); }
+  24%, 100% { transform: none; }
+}
+
+@keyframes glitch-rgb {
+  0%   { transform: translate(5px, 1px);   opacity: 0.9; }
+  3%   { transform: translate(-4px, -1px); opacity: 0.65; }
+  6%   { transform: translate(4px, 0);     opacity: 0.85; }
+  9%   { transform: translate(-5px, 1px);  opacity: 0.7; }
+  12%  { transform: translate(3px, -1px);  opacity: 0.9; }
+  15%  { transform: translate(-4px, 0);    opacity: 0.65; }
+  18%  { transform: translate(5px, -1px);  opacity: 0.85; }
+  21%  { transform: translate(-3px, 1px);  opacity: 0.7; }
+  24%, 100% { transform: none; opacity: 0; }
+}
+
+@keyframes glitch-title {
+  0%   { transform: translate(0, 0) skew(0deg); }
+  25%  { transform: translate(-5px, 1px) skew(-0.75deg); }
+  50%  { transform: translate(5px, -1px) skew(0.75deg); }
+  75%  { transform: translate(-3px, -1px) skew(-0.4deg); }
+  100% { transform: translate(0, 0) skew(0deg); }
+}
+
+@keyframes glitch-title-red {
+  0%   { transform: translate(0, 0); opacity: 0.85; }
+  33%  { transform: translate(-7px, -2px); opacity: 0.9; }
+  66%  { transform: translate(5px, 2px); opacity: 0.65; }
+  100% { transform: translate(0, 0); opacity: 0.85; }
+}
+
+@keyframes glitch-title-aqua {
+  0%   { transform: translate(0, 0); opacity: 0.85; }
+  33%  { transform: translate(7px, 2px); opacity: 0.9; }
+  66%  { transform: translate(-5px, -2px); opacity: 0.65; }
+  100% { transform: translate(0, 0); opacity: 0.85; }
+}
+
+@keyframes contact-photo-cycle {
+  0%   { background-image: url("../images/common/contact_all.webp"); }
+  20%  { background-image: url("../images/common/contact_yanokei.webp"); }
+  40%  { background-image: url("../images/common/contact_rinko.webp"); }
+  60%  { background-image: url("../images/common/contact_nazyu.webp"); }
+  80%  { background-image: url("../images/common/contact_haru.webp"); }
+  100% { background-image: url("../images/common/contact_all.webp"); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+::selection {
+  background-color: $aqua;
+  color: $black;
+}
+
+:focus-visible { outline-color: $aqua; }
+
+html {
+  scroll-behavior: smooth;
+  @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+}
+
+body {
+  position: relative;
+  font-family: $ff-jp;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size: fluid(16px, 18px, $to: $bp-xl);
+  line-height: 1.5;
+  font-feature-settings: "palt";
+  overflow-wrap: anywhere;
+  line-break: strict;
+  text-spacing-trim: normal;
+  font-synthesis-style: none;
+  text-transform: uppercase;
+  background: #000;
+  color: $white;
+
+  &::before {
+    content: "";
+    position: fixed;
+    inset: -80px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2 0 0 0 -0.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    will-change: transform;
+    @include animate(grain-shift 0.64s steps(1) infinite);
+  }
+}
+
+main { padding: 0 0 fluid(80px, 240px, $to: $bp-xl); }
+
+img, svg, span, small, a { display: block; }
+
+img, video, svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  width: 100%;
+  text-decoration: none;
+  color: currentColor;
+}
+
+button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  text-transform: inherit;
+}
+
+time {
+  display: block;
+  font-family: $ff-mono;
+  font-size: $fs-small;
+}
+
+hgroup { line-height: 1.25; }
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  padding-top: $header-h;
+
+  @include pc {
+    padding-top: 0;
+    padding-left: $header-w;
+  }
+}
+
+// ====== FRAME ======
+.frame, .header {
+  transition:
+    opacity $duration-base,
+    visibility $duration-base;
+}
+
+.frame {
+  position: fixed;
+  inset: 0;
+  z-index: $z-frame;
+  width: 100dvw;
+  height: 100dvh;
+  border: $frame-w solid $red-500;
+  pointer-events: none;
+
+  &_info {
+    @include flex-between;
+    @include pos-center($top: calc(50% + ($header-h / 2) - 4vw));
+    flex-direction: row-reverse;
+    width: 100%;
+    font-family: $ff-mono;
+    line-height: 1;
+    text-align: center;
+    color: $red-500;
+    transform-origin: center;
+    padding: 0 fluid(4px, 8px, $to: 480px);
+
+    @include pc {
+      @include flex-column($align-items: center);
+      @include pos-center(50%, calc(50% + ($header-w / 2)));
+      width: fit-content;
+      height: 100%;
+      padding: fluid-pc(4px, 8px) 0;
+    }
+
+    time {
+      font-size: 12px;
+      writing-mode: vertical-rl;
+      @include pc { writing-mode: horizontal-tb; }
+    }
+  }
+}
+
+// ====== HEADER ======
+.header {
+  position: fixed;
+  top: $frame-w;
+  left: $frame-w;
+  z-index: $z-header;
+  width: calc(100% - $frame-w * 2);
+  border-bottom: $border-header;
+  background: $grad-header;
+  padding: $header-pad 0;
+
+  @include pc {
+    width: fit-content;
+    height: calc(100% - $frame-w * 2);
+    border-bottom: none;
+    border-right: $border-header;
+    background: transparent;
+  }
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    bottom: $cutout-offset;
+    width: $cutout-size;
+    aspect-ratio: 1 / 1;
+    background: $red-500;
+    transform: rotate(45deg);
+  }
+
+  &::before {
+    left: $cutout-offset;
+
+    @include pc {
+      left: auto;
+      bottom: auto;
+      top: $cutout-offset;
+      right: $cutout-offset;
+    }
+  }
+
+  &::after { right: $cutout-offset; }
+
+  &_inner {
+    @include flex-between;
+    position: relative;
+    padding: 0 4vw;
+
+    @include pc {
+      @include flex-column(0, center);
+      height: 100%;
+      padding: 0 fluid-pc(16px, 24px);
+    }
+  }
+
+  &_logo {
+    width: $logo-w;
+    color: $red-500;
+
+    a { @include hover-color; }
+  }
+
+  .menu-btn {
+    font-family: $ff-en;
+    font-weight: 500;
+    text-align: right;
+    color: $red-500;
+
+    &.is-active {
+      .menu-btn_bar::after {
+        @include pos-center;
+        content: "";
+        width: 110%;
+        height: 2px;
+        background: $aqua;
+        box-shadow: 0 0 12px 2px $aqua;
+        @include animate(flicker-once $duration-base steps(1) forwards);
+      }
+    }
+
+    &_bar {
+      position: relative;
+      width: fluid(88px, 168px, $to: $bp-tb);
+      margin: 0 0 4px;
+    }
+  }
+
+  &_bottom { font-family: $ff-en; }
+
+  &_nav {
+    font-weight: 500;
+    font-size: $fs-link-lg;
+    margin: 0 0 fluid-pc(32px, 40px);
+
+    li {
+      &.is-active { color: $red-500; }
+
+      a {
+        padding: 4px 0;
+        @include hover-focus {
+          color: $aqua;
+          @include animate(flicker-once $duration-base steps(1) forwards);
+        }
+      }
+    }
+  }
+
+  &_sns {
+    color: $red-500;
+
+    ul { @include flex-row(4px); }
+    a { @include hover-color; }
+  }
+}
+
+// ====== MENU ======
+.menu {
+  @include grid-center;
+  position: fixed;
+  inset: 0;
+  z-index: $z-menu;
+  font-family: $ff-en;
+  background: $black;
+  padding: $header-h 0 0;  // 枠の太さ＋ロゴの大きさ＋headerの上下padding
+  opacity: 0;
+  visibility: hidden;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &_inner {
+    width: 100%;
+    padding: 0 $space-inner;
+  }
+
+  &_nav {
+    @include flex-column;
+    width: 100%;
+    font-size: fluid(32px, 40px);
+    font-weight: 500;
+    margin: 0 0 12%;
+    padding: 0 4px;
+
+    li {
+      position: relative;
+      width: 100%;
+
+      a { padding: 16px 4vw; }
+
+      &.is-active {
+        color: $red-500;
+        background: $gray-900;
+
+        .bracket { opacity: 1; }
+      }
+    }
+
+    .bracket {
+      color: $red-500;
+      opacity: 0;
+    }
+  }
+
+  &_sns {
+    @include flex-row(12px);
+    max-width: $w-narrow;
+    color: $red-500;
+    margin: 0 auto;
+    padding: 0 calc(4px + 4vw);  // &_navの左右余白＋liの左右余白
+
+    span {
+      @include flex-row(16px);
+      flex: 1;
+
+      &::after {
+        content: "";
+        display: block;
+        flex: 1;
+        height: 1px;
+        background: currentColor;
+      }
+    }
+
+    ul { @include flex-row; }
+
+    li {
+      width: 48px;
+      padding: 4px;
+    }
+  }
+}
+
+// ====== FOOTER ======
+.footer {
+  position: relative;
+  line-height: 1.25;
+  padding: fluid(32px, 48px) 0;
+
+  &_inner { padding: 0 $space-inner; }
+
+  &_links {
+    @include flex-column(32px);
+    margin: 0 0 80px;
+
+    @include pc { margin: 0 0 fluid-pc(56px, 96px); }
+
+    > * {
+      width: 100%;
+      border-top: 1px solid $gray-700;
+      padding: 16px 0 0;
+    }
+
+    ul {
+      @include flex-column(12px);
+
+      @include pc { @include flex-row(32px); }
+
+      li { width: 100%; }
+    }
+
+    a {
+      font-family: $ff-en;
+      font-size: $fs-link-lg;
+      font-weight: 500;
+    }
+
+    &_en { width: fit-content; }
+
+    &_jp {
+      font-family: $ff-jp;
+      font-size: $fs-small;
+      font-weight: 400;
+      color: $gray-300;
+
+      @include pc { font-size: fluid-pc(14px, 18px); }
+    }
+
+    nav a, .footer_circle a {
+      @include hover-focus {
+        .footer_links_en {
+          color: $aqua;
+          @include animate(flicker-once $duration-base steps(1) forwards);
+        }
+      }
+    }
+  }
+
+  &_sns {
+    li { width: 100%; }
+
+    a {
+      @include flex-between;
+      color: $red-500;
+
+      @include hover-color;
+    }
+
+    svg { width: $fs-link-lg; }
+  }
+
+  &_bottom {
+    @include flex-between(8px);
+    flex-wrap: wrap;
+    font-size: $fs-small;
+
+    a {
+      width: fit-content;
+      font-family: $ff-en;
+      cursor: not-allowed; // 仮
+
+      @include hover-color;
+    }
+  }
+
+  &_marquee {
+    position: absolute;
+    bottom: 0;
+    z-index: -1;
+    width: 100%;
+    color: $gray-900;
+    overflow: hidden;
+
+    &_track {
+      @include flex-row;
+      width: max-content;
+      will-change: transform;
+      @include animate(marquee-x 28s linear infinite);
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 100vw;
+      margin-right: 32px;
+
+      @include pc { width: calc(100vw / 4); }
+    }
+  }
+}
+
+// ====== SECTION INNER ======
+.section-inner {
+  position: relative;
+  z-index: 1;
+}
+
+// ====== SECTION HEADING ======
+.section-head {
+  @include flex-row;
+  width: 100%;
+  line-height: 1.25;
+  text-align: center;
+  margin: 0 0 $space-head;
+
+  &::before, &::after {
+    content: "";
+    display: block;
+    flex: 1;
+    height: 1px;
+    background: $red-500;
+  }
+
+  hgroup {
+    position: relative;
+    width: fit-content;
+    max-width: calc(100% - $space-inner);
+    border-inline: 1px solid $red-500;
+    padding: 0 fluid(24px, 48px, $to: $bp-xl);
+    overflow: hidden;
+
+    > * { width: fit-content; }
+  }
+
+  h2 {
+    @include pos-center;
+    font-family: $ff-en;
+    font-weight: 500;
+    font-size: fluid(44px, 80px, $to: $bp-xl);
+    white-space: nowrap;
+    color: $red-500;
+  }
+
+  p {
+    position: relative;
+    left: 50%;
+    z-index: -1;
+    translate: -50% 0;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: fluid(48px, 120px, $to: $bp-xl);
+    color: transparent;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: $gray-700;
+  }
+}
+
+// ====== PAGE HEAD ======
+.page-head {
+  position: relative;
+  padding: 16vw 0;
+
+  @include pc { padding: fluid-pc(80px, 200px) 0; }
+
+  hgroup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 100%;
+    text-align: center;
+    padding: 0 $space-inner;
+    isolation: isolate;  // 色の文字を、本体の後ろに置く
+    @include animate(glitch-title .35s steps(2, end) 2);
+
+    @include pc {
+      position: static;
+      translate: none;
+      line-height: 1;
+      text-align: left;
+    }
+
+    h1, p {
+      position: relative;
+
+      &::before,
+      &::after {
+        content: attr(data-text);
+        content: attr(data-text) / "";
+        position: absolute;
+        inset: 0;
+        opacity: 0;           // 再生が終わったら見えなくなる
+        pointer-events: none;
+      }
+
+      &::before {
+        z-index: -1;
+        color: $red-500;
+        @include animate(glitch-title-red .25s steps(1) 3);
+      }
+
+      &::after {
+        z-index: -2;
+        color: $aqua;
+        @include animate(glitch-title-aqua .25s steps(1) 3);
+      }
+    }
+
+    h1 {
+      font-family: $ff-en;
+      font-size: fluid(80px, 200px, $to: $bp-xl);
+      font-weight: 700;
+    }
+
+    p { @include pc { font-size: fluid-pc(16px, 24px); } }
+  }
+
+  svg {
+    position: relative;
+    z-index: -1;
+    width: 88%;
+    margin: 0 auto;
+    pointer-events: none;
+
+    @include pc {
+      position: absolute;
+      right: -20%;
+      bottom: 0;
+      width: 72%;
+      max-width: 1200px;
+    }
+
+    // 振れ幅	@keyframesの0.8（大きいほど短くまで縮む）
+    // 速さ	各pathの--t（小さいほど速くなる）
+    path {
+      stroke: $red-700;
+      stroke-dasharray: 1 1; /* pathLength="1" が前提 */
+      animation: wave var(--t) ease-in-out var(--d) infinite alternate;
+    }
+    @media (prefers-reduced-motion: reduce) { path { animation: none; } }
+  }
+}
+
+// ====== ANCHOR NAV ======
+.anchor-nav {
+  padding: 0 $space-inner 24px;
+
+  @include pc { padding: 40px $space-inner 0; }
+
+  li {
+    border-top: $border-list;
+
+    &:last-of-type { border-bottom: $border-list; }
+
+    a {
+      @include flex-row(16px);
+      padding: 8px;
+
+      @include hover-focus {
+        > * { color: $aqua; }
+        @include animate(flicker-once $duration-base steps(1, end) forwards);
+      }
+    }
+  }
+
+  &_arrow {
+    width: fluid(32px, 56px, $to: $bp-xl);
+    color: $red-500;
+    rotate: 90deg;
+  }
+
+  &_en {
+    font-family: $ff-en;
+    font-size: fluid(32px, 56px, $to: $bp-xl);
+    font-weight: 500;
+  }
+
+  &_jp { color: $gray-300; }
+}
+
+// ====== BUTTON ======
+.btn-next {
+  $button-cut: fluid(16px, 24px, $to: $bp-xl);
+  $border-w: 1px;
+
+  @include flex-row(8px, center);
+  position: relative;
+  font-family: $ff-en;
+  font-size: $fs-button;
+  font-weight: 500;
+  width: 100%;
+  max-width: $w-narrow;
+  color: $black;
+  background: $red-500;
+  margin: 0 auto;
+  padding: fluid(12px, 16px);
+
+  clip-path: polygon(
+    $button-cut 0,                      // 左上：上辺の途中から
+    100% 0,                             // 右上
+    100% calc(100% - $button-cut),      // 右下：右辺の途中まで
+    calc(100% - $button-cut) 100%,      // 右下：下辺の途中から
+    0 100%,                             // 左下
+    0 $button-cut                       // 左上：左辺の途中まで
+  );
+
+  // 外ふち用
+  &::before {
+    $inner-cut: calc(#{$button-cut} - #{$border-w} * 0.586); // 45°の斜め辺を内側へ border-w 分オフセットした値
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: $aqua;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: polygon(
+      evenodd,
+      /* 外周 */
+      $button-cut 0,
+      100% 0,
+      100% calc(100% - #{$button-cut}),
+      calc(100% - #{$button-cut}) 100%,
+      0 100%,
+      0 $button-cut,
+      $button-cut 0,
+      /* 内周（border-w 分内側） */
+      calc(#{$border-w} + #{$inner-cut}) $border-w,
+      calc(100% - #{$border-w}) $border-w,
+      calc(100% - #{$border-w}) calc(100% - #{$border-w} - #{$inner-cut}),
+      calc(100% - #{$border-w} - #{$inner-cut}) calc(100% - #{$border-w}),
+      $border-w calc(100% - #{$border-w}),
+      $border-w calc(#{$border-w} + #{$inner-cut}),
+      calc(#{$border-w} + #{$inner-cut}) $border-w
+    );
+  }
+
+  &:focus-visible { outline-offset: -4px; }
+
+
+  @include pc {
+    width: 32vw;
+    padding: fluid-pc(12px, 16px);
+  }
+
+  &_inner {
+    position: relative;
+    width: max-content;
+    overflow: hidden;
+    padding-right: calc(#{$fs-button} + 8px);
+    transition: padding $duration-base $easeInOut;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    width: $fs-button;
+    height: $fs-button;
+    aspect-ratio: 1 / 1;
+    transition: transform $duration-base $easeInOut;
+  }
+
+  .arrow-l {
+    left: 0;
+    transform: translateX(-200%);
+  }
+
+  .arrow-r { right: 0; }
+
+  @include hover-focus {
+    color: $aqua;
+    background: transparent;
+
+    &::before { opacity: 1; }
+
+    .btn-next_inner {
+      padding-right: 0;
+      padding-left: calc(#{$fs-button} + 8px);
+      color: $aqua;
+      @include animate(flicker-once $duration-base steps(1, end) forwards);
+    }
+
+    .arrow-l { transform: translateX(0); }
+    .arrow-r { transform: translateX(200%); }
+  }
+}
+
+// ====== BRACKET ======
+.bracket {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  div {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    @include animate(flicker-interval 4s steps(1) infinite);
+
+    @include pc {
+      width: 24px;
+      height: 24px;
+    }
+
+    &:first-of-type { animation-delay: 0s; }    // 左上
+    &:nth-of-type(2) { animation-delay: .3s; }  // 右上
+    &:nth-of-type(3) { animation-delay: .15s; } // 右下
+    &:last-of-type { animation-delay: .45s; }   // 左下
+
+    span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+
+      &:last-of-type {
+        transform: rotate(90deg);
+        transform-origin: left;
+      }
+    }
+  }
+
+  div:first-of-type { top: 0; left: 0; }
+  div:nth-of-type(2) { top: 0; right: 0; transform: rotate(90deg); }
+  div:nth-of-type(3) { bottom: 0; left: 0; transform: rotate(-90deg); }
+  div:last-of-type { bottom: 0; right: 0; transform: rotate(180deg); }
+}
+
+// ====== LIVE-ARCHIVE ======
+.live {
+  &_inner {
+    position: relative;
+    max-width: none;
+    padding: 0;
+  }
+
+  &_video {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    overflow: clip;
+
+    video,
+    img {
+      position: absolute;
+      left: 0;
+      top: -25%;
+      width: 100%;
+      height: 150%;
+      object-fit: cover;
+    }
+  }
+
+  h2, &_link {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    translate: -50% -50%;
+  }
+
+  h2 {
+    font-size: fluid(160px, 240px, $to: $bp-tb);
+    writing-mode: vertical-rl;
+    width: fit-content;
+    color: transparent;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: $red-500;
+    pointer-events: none;
+
+    @include pc {
+      font-size: 20vw;
+      writing-mode: horizontal-tb;
+    }
+  }
+
+  &_link {
+    font-family: $ff-en;
+    font-size: $fs-live;
+    letter-spacing: 0.1em;
+    width: fit-content;
+    padding: 20vw 0;
+    mix-blend-mode: difference;
+
+    @include pc {
+      width: 64vw;
+      padding: 4vw 0;
+    }
+
+    &_inner {
+      position: relative;
+      width: max-content;
+      margin: 0 auto;
+      padding-right: calc(#{$fs-live} + 8px);  // 右に矢印の場所
+      transition: padding $duration-base $easeInOut;
+      overflow: hidden;
+    }
+
+    svg {
+      position: absolute;
+      top: 50%;
+      translate: 0 -50%;
+      width: $fs-live;
+      height: $fs-live;
+      aspect-ratio: 1 / 1;
+      transition: transform $duration-base $easeInOut;
+    }
+
+    .arrow-l {
+      left: 0;
+      transform: translateX(-200%); // 左の外に隠す
+    }
+
+    .arrow-r { right: 0; }
+
+    @include hover-focus {
+      .live_link_inner { padding-left: calc(#{$fs-live} + 8px); }
+      .arrow-l { transform: translateX(0); }
+      .arrow-r { transform: translateX(200%); }
+    }
+  }
+}
+
+// ====== CONTACT ======
+.contact {
+  &_inner { padding: 0 $space-inner; }
+
+  a {
+    @include flex-between;
+    position: relative;
+    padding: fluid(48px, 88px, $to: $bp-xl) fluid(20px, 48px, $to: $bp-xl);
+    isolation: isolate; // ::before (z-index: -1) を <a> の中だけに閉じ込める
+
+    > * { z-index: 2; }
+
+    &::before,
+    &::after {
+      content: "";
+      width: 100%;
+      height: 100%;
+      @include pos-center;
+      pointer-events: none;
+      transition:
+        width $duration-base $easeInOut,
+        height $duration-base $easeInOut;
+    }
+
+    &::before {
+      z-index: -1;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-color: $gray-900;
+      background-image: none;
+      opacity: 1;
+      filter: grayscale(1);
+    }
+
+    &::after {
+      background: $aqua;
+      mix-blend-mode: color;
+      opacity: 0;
+    }
+
+    @include hover-focus {
+      &::before,
+      &::after {
+        width: calc(100% - 24px);
+        height: calc(100% - 24px);
+      }
+
+      &::before {
+        background-color: transparent;
+        background-image: url("../images/common/contact_all.webp"); // 動きを減らす時はこの画像のまま
+        @include animate(contact-photo-cycle 3s steps(1) infinite);
+      }
+
+      &::after { opacity: 1; }
+    }
+  }
+
+  h2 {
+    font-family: $ff-en;
+    font-weight: 500;
+    font-size: fluid(48px, 80px, $to: $bp-xl);
+  }
+
+  svg { width: fluid(56px, 96px, $to: $bp-xl); }
+}
+
+.sp-only { @include pc { display: none; } }
+
+.pc-only { @include sp { display: none; } }

@@ -1,0 +1,515 @@
+@use 'variables' as *;
+
+$member-img-pos: (
+  yanokei: center top,
+  nazyu:   center 20%,
+  haru:    center 24%,
+  rinko:   center 20%,
+);
+
+@mixin tab-on {
+  padding: fluid(4px, 8px);
+  .bracket,
+  .member_tabs_img::before,
+  .member_tabs_img::after { opacity: 1; }
+}
+
+// ====== MEMBER ======
+.member {
+  padding: 0 0 $space-section;
+
+  // メンバーごとの写真の位置
+  @each $name, $pos in $member-img-pos {
+    [data-member="#{$name}"] { --pos: #{$pos}; }
+  }
+
+  &_content {
+    padding: 0 $space-inner;
+
+    @include lg { @include flex-row(8px, flex-start, stretch); }
+  }
+
+  &_card {
+    scroll-margin-top: calc(#{$header-h} + 20px);  // headerの高さ分下げる
+    color: $black;
+    background: $white;
+    margin: 0 0 8px;
+    padding: 20px;
+
+    @include lg {
+      flex: 1;
+      margin: 0;
+      padding: fluid-pc(16px, 32px);
+    }
+  }
+
+  &_panel {
+    &:not(.is-show) { display: none; }
+
+    @include tablet { @include flex-row(16px); }
+
+    @include pc { @include flex-row(24px, $align: flex-end) }
+
+    &_img {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      margin: 0 0 24px;
+      transform: rotate(-2deg);
+
+      @include tablet {
+        width: 50%;
+        aspect-ratio: 3 / 4;
+        margin: 0;
+      }
+
+      @include pc { width: min(540px, 50%); }
+
+      img {
+        object-fit: cover;
+        object-position: var(--pos);
+        height: 100%;
+        filter: grayscale(1);
+      }
+
+      h3 {
+        position: absolute;
+        bottom: 2%;
+        left: 50%;
+        translate: -50% 0;
+        width: 50%;
+        color: $red-500;
+
+        @include tablet {
+          bottom: 4%;
+          width: 88%;
+        }
+      }
+    }
+
+    &_body {
+      @include tablet { width: 50% }
+
+      h3 {
+        @include pc {
+          width: 60%;
+          color: $red-500;
+          margin: 0 0 fluid-pc(24px, 48px);
+        }
+      }
+    }
+
+    &_prof {
+      @include flex-column(8px);
+
+      @include pc {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 8px 16px;
+      }
+
+      div { @include pc { display: contents; } } // dtとddを直接グリッドに並べる
+
+      dt {
+        font-family: $ff-en;
+        font-size: $fs-small;
+        line-height: 1.25;
+        color: $red-500;
+        margin: 0 0 4px;
+
+        @include pc {
+          font-size: inherit;
+          line-height: inherit;
+          margin: 0;
+        }
+      }
+
+      dd {
+        text-transform: none;
+
+        ul:not(.member_panel_fav) {
+          @include flex-column(4px);
+          @include pc { gap: 4px; }
+        }
+      }
+
+      a {
+        width: fit-content;
+        text-decoration: underline;
+
+        @include hover-focus { color: $aqua; }
+
+        svg {
+          display: inline-block;   // 文字の続きに並べる
+          width: fluid(16px, 18px, $to: $bp-xl);
+          vertical-align: middle;
+        }
+      }
+    }
+
+    &_fav {
+      @include flex-row(0 4px);
+      flex-wrap: wrap;
+
+      li {
+        @include flex-row(4px);
+        position: relative;
+
+        &:not(:last-of-type)::after { content: "/"; }
+      }
+    }
+  }
+
+  &_tabs {
+    @include flex-row(8px);
+
+    @include lg {
+      display: grid;
+      grid-template-columns: 1fr;   // 列の幅をタブの幅いっぱいに
+      align-items: stretch;         // ボタンを行の高さいっぱいに
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+      width: 16%;
+      contain: size;                // 中身をカードの高さの計算に入れない
+    }
+
+    &_btn {
+      position: relative;
+      width: calc(100% / 4);
+      aspect-ratio: 3 / 4;
+
+      @include tablet { aspect-ratio: 1 / 1; }
+
+      @include lg {
+        width: auto;
+        min-height: 0;
+        aspect-ratio: unset;
+      }
+
+      .bracket {
+        opacity: 0;
+        transition: opacity $duration-base;
+      }
+
+      @include hover-focus {
+        @include tab-on;
+
+        &:not(.is-active) .member_tabs_img {
+          @include animate(flicker-once $duration-base steps(1) forwards);
+        }
+      }
+
+      &.is-active {
+        @include tab-on;
+        .member_tabs_img::after {
+          background: $red-500;
+          mix-blend-mode: multiply;
+        }
+      }
+    }
+
+    &_img {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      &::after {
+        inset: 0;
+        background: $aqua;
+        mix-blend-mode: color;
+      }
+
+      &::before {
+        @include pos-center;
+        z-index: 1;
+        width: 16px;
+        height: 16px;
+        background:
+          linear-gradient($white, $white) center / 100% 1px no-repeat,
+          linear-gradient($white, $white) center / 1px 100% no-repeat;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1);
+
+        @include tablet { object-position: var(--pos); }
+      }
+    }
+  }
+}
+
+// ====== SOUNDS ======
+.sounds {
+  background: $gray-950;
+  padding: $space-section 0;
+
+  &_content {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swiper {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto 24px;
+
+    @include pc {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+    }
+
+    &-slide {
+      z-index: 0;
+      width: min(320px, 64vw);
+      aspect-ratio: 9 / 16;
+      scale: .7;
+      filter: brightness(.15) grayscale(1);
+      transition:
+        scale $duration-slow,
+        filter $duration-slow,
+        z-index $duration-slow;
+      cursor: pointer;
+
+      @include tablet { width: min(400px, 40vw); }
+
+      @include pc { width: min(440px, 24vw); }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: $red-500;
+        opacity: 0;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        transition: opacity $duration-slow;
+      }
+
+      // 真ん中の左右1枚ずつ
+      &-prev, &-next {
+        z-index: 1;
+        scale: .85;
+        filter: brightness(.3) grayscale(1);
+      }
+
+      // 真ん中にあるスライド
+      &-active {
+        z-index: 2;
+        scale: 1;
+        filter: none;
+
+        &::after { opacity: 1; }
+      }
+
+      video {
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  &_play {
+    @include pos-center(calc(50% - 8px));
+    z-index: 2;
+    width: min(360px, 72vw);
+    color: $gray-100;
+    pointer-events: none;
+    transition: opacity $duration-base $easeInOut;
+
+    @include tablet { width: min(440px, 44vw); }
+    @include pc { width: min(480px, 28vw); }
+
+    // 真ん中のスライドをhoverしている間
+    @include hover-device {
+      .sounds_content:not(.is-playing):has(.swiper-slide-active:hover) & {
+        color: $aqua;
+        @include animate(flicker-once $duration-base steps(1) forwards);
+      }
+    }
+  }
+
+  &_pagination {
+    @include flex-row(16px);
+    width: fit-content;
+    margin: 0 auto;
+
+    button {
+      width: 8px;
+      height: 8px;
+      aspect-ratio: 1 / 1;
+      border: 1px solid $red-500;
+
+      &.is-active { background: $red-500; }
+    }
+  }
+
+  // 再生中は ▷ を非表示
+  &_content.is-playing &_play,
+  &_content.is-playing .swiper-slide-active::after { opacity: 0; }
+}
+
+// ====== HISTORY ======
+.history {
+  padding: $space-section 0;
+
+  &_content {
+    scroll-margin-top: calc(#{$header-h} + 20px);   // headerの高さ分下げる
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 $space-inner;
+
+    @include pc {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-rows: 1fr auto auto 1fr;  // 上の余白 / 年表 / ボタン / 下の余白
+      column-gap: fluid-pc(16px, 48px);
+    }
+
+    ul { display: contents; }
+  }
+
+  &_item {
+    position: relative;
+
+    &:not(.is-show) { display: none; }
+
+    @include pc {
+      // 全部の年を同じグリッドに重ねる（高さはいちばん高い年に合う）
+      &, &:not(.is-show) { display: contents; }
+      // 表示していない年は、非表示にするだけで場所は残す
+      &:not(.is-show) > * { visibility: hidden; }
+    }
+
+    &_top {
+      position: relative;
+      margin: 0 0 20px;
+
+      @include pc {
+        grid-column: 1;
+        grid-row: 1 / -1;
+        align-self: stretch;
+        margin: 0;
+      }
+    }
+
+    &_img {
+      aspect-ratio: 4 / 3;
+      margin: 0 0 -10%;
+
+      @include tablet { aspect-ratio: 16 / 9; }
+
+      @include pc {
+        position: relative;
+        width: 100%;
+        min-height: 100%;
+        aspect-ratio: 1 / 1;
+        margin: 0;
+      }
+
+      img {
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1);
+
+        @include pc {
+          position: absolute;   // 画像の大きさを高さの計算に入れない
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+
+    h3 {
+      position: relative;
+      z-index: 1;
+      font-family: $ff-en;
+      font-size: fluid(80px, 120px);
+      font-weight: 700;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke-width: 2px;
+      -webkit-text-stroke-color: $red-500;
+
+      @include pc {
+        position: absolute;
+        top: calc(-1 * fluid-pc(40px, 56px));
+        left: calc(-1 * fluid-pc(20px, 40px));
+      }
+    }
+
+    &_events {
+      @include flex-column(fluid(16px, 24px));
+      margin: 0 0 16px;
+
+      @include pc {
+        grid-column: 2;
+        grid-row: 2;
+        gap: fluid-pc(16px, 24px);
+        margin: 0 0 fluid-pc(32px, 56px);
+        padding: fluid-pc(48px, 64px) 0 0;
+      }
+
+      dt { margin: 0 0 4px; }
+    }
+  }
+
+  &_controls {
+    @include flex-row(8px);
+    flex: 1;
+
+    @include pc {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    &::before {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: $red-500;
+      margin: 0 8px 0 0;
+    }
+
+    button {
+      width: 48px;
+      height: 48px;
+      aspect-ratio: 1 / 1;
+      color: $red-500;
+
+      &:disabled {
+        color: $gray-700;
+        cursor: default;
+      }
+
+      &:not(:disabled) { @include hover-focus { color: $aqua; } }
+
+      @include pc {
+        width: fluid-pc(48px, 64px);
+        height: fluid-pc(48px, 64px);
+      }
+
+      svg { height: 100%; }
+    }
+  }
+}
+
+// ====== LIVE ARCHIVE ======
+.live {
+  &_video { height: 72vh; }
+  h2 { font-size: fluid(136px, 176px, $to: $bp-tb); }
+}

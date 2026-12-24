@@ -1,0 +1,136 @@
+@use "sass:math";
+
+// ====== 画面幅の基準 ======
+$bp-sp: 375px;
+$bp-tb: 768px;
+$bp-pc: 1024px;
+$bp-lg: 1440px;
+$bp-xl: 1920px;
+
+// ====== カラー ======
+$black: #0d0d0d;
+$white: #e5e5e5;
+$red-500: #ff1919;
+$red-600: #df0000;
+$red-700: #af0000;
+$red-900: #480000;
+$red-950: #2d0000;
+$aqua: #0accac;
+$gray-100: #dbdbdb;
+$gray-300: #9d9d9d;
+$gray-500: #6b6b6b;
+$gray-700: #3f3f3f;
+$gray-900: #1a1a1a;
+$gray-950: #0f0f0f;
+$grad-header: linear-gradient(0deg, rgba($black, 0) 0%, rgba($black, 0.5) 50%, $black 100%);
+$grad-section: linear-gradient(180deg, $gray-950 50%, transparent 100%);
+
+// ====== フォントファミリー: ff- ======
+$ff-en: "Space Grotesk", sans-serif;
+$ff-mono: "Space Mono", monospace;
+$ff-jp: "IBM Plex Sans JP", sans-serif;
+
+// ====== z-index: z- ======
+$z-loading: 11;
+$z-frame: 10;
+$z-header: 9;
+$z-menu: 8;
+
+// ====== 罫線 ======
+$border-list: 1px solid $gray-500;
+$border-header: 1px dashed $red-500;
+
+// ====== アニメーション ======
+$duration-base: .4s;
+$duration-slow: .6s;
+$easeInOut: cubic-bezier(0.76, 0, 0.24, 1);
+
+// ====== フレーム・ヘッダー ======
+$frame-w: var(--frame-width);
+$logo-w: var(--logo-size);
+$header-pad: var(--header-pad);
+$header-h: var(--header-h);
+$header-w: var(--header-w, 200px);
+
+// ====== 余白 ======
+$space-inner: var(--space-inner);
+$space-section: var(--space-section);
+$space-head: var(--space-head);
+
+// ====== フォントサイズ: fs- ======
+$fs-small: var(--fs-small);
+$fs-button: var(--fs-button);
+$fs-link-lg: var(--fs-link-lg);
+$fs-live: var(--fs-live);
+
+// ====== 幅 ======
+$w-narrow: 480px;
+
+// ====== function ======
+// $min〜$max を、$from〜$to の画面幅でなめらかに変化させる
+@function fluid($min, $max, $from: $bp-sp, $to: $bp-pc) {
+  $slope: math.div($max - $min, $to - $from);
+  $base: $min - $slope * $from;
+  @return clamp(#{$min}, #{$base} + #{$slope * 100}vw, #{$max});
+}
+
+@function fluid-pc($min, $max) { @return fluid($min, $max, $bp-pc, $bp-xl); }
+
+// ====== mixin: 画面幅 ======
+// 768px以上
+@mixin tablet { @media (width >= #{$bp-tb}) { @content; } }
+// 1024px以上
+@mixin pc     { @media (width >= #{$bp-pc}) { @content; } }
+// 1440px以上
+@mixin lg { @media (width >= #{$bp-lg}) { @content; } }
+// 1023px以下（pc の反対）
+@mixin sp { @media (width < #{$bp-pc}) { @content; } }
+
+// マウスなど hover できる端末のみ　スマホ・タブレットのタッチ操作では効かない
+@mixin hover-device {
+  @media (hover: hover) and (pointer: fine) { @content; }
+}
+@mixin hover-focus {
+  @include hover-device { &:hover, &:focus-visible { @content; } }
+}
+
+// ====== mixin: レイアウト ======
+@mixin pos-center($top: 50%, $left: 50%) {
+  position: absolute;
+  top: $top;
+  left: $left;
+  translate: -50% -50%;
+}
+
+@mixin grid-center {
+  display: grid;
+  place-items: center;
+}
+
+@mixin flex-row($gap: 0, $justify: flex-start, $align: center) {
+  display: flex;
+  flex-direction: row;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+@mixin flex-between($gap: 0) { @include flex-row($gap, space-between); }
+
+@mixin flex-column($gap: 0, $align-items: flex-start) {
+  display: flex;
+  flex-direction: column;
+  align-items: $align-items;
+  gap: $gap;
+}
+
+// ====== mixin: アニメーション ======
+// 動きを減らす設定の人には、アニメーションを止める
+@mixin animate($value) {
+  animation: $value;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+// ホバーで色変更のみ
+@mixin hover-color($color: $aqua) {
+  @include hover-focus { color: $color; }
+}
