@@ -1,3 +1,7 @@
+// ==============
+// ABOUTページ
+// ==============
+
 @use 'variables' as *;
 
 $member-img-pos: (
@@ -16,20 +20,18 @@ $member-img-pos: (
 
 // ====== MEMBER ======
 .member {
-  padding: 0 0 $space-section;
+  padding-top: 0;
 
   // メンバーごとの写真の位置
   @each $name, $pos in $member-img-pos {
     [data-member="#{$name}"] { --pos: #{$pos}; }
   }
 
-  &_content {
-    padding: 0 $space-inner;
-
+  .section-content {
     @include lg { @include flex-row(8px, flex-start, stretch); }
   }
 
-  &_card {
+  &_panels {
     scroll-margin-top: calc(#{$header-h} + 20px);  // headerの高さ分下げる
     color: $black;
     background: $white;
@@ -44,7 +46,7 @@ $member-img-pos: (
   }
 
   &_panel {
-    &:not(.is-show) { display: none; }
+    &:not(.is-active) { display: none; }
 
     @include tablet { @include flex-row(16px); }
 
@@ -255,7 +257,6 @@ $member-img-pos: (
 // ====== SOUNDS ======
 .sounds {
   background: $gray-950;
-  padding: $space-section 0;
 
   &_content {
     position: relative;
@@ -364,13 +365,10 @@ $member-img-pos: (
 
 // ====== HISTORY ======
 .history {
-  padding: $space-section 0;
-
-  &_content {
+  .section-content {
     scroll-margin-top: calc(#{$header-h} + 20px);   // headerの高さ分下げる
     max-width: 1440px;
     margin: 0 auto;
-    padding: 0 $space-inner;
 
     @include pc {
       display: grid;
@@ -385,13 +383,13 @@ $member-img-pos: (
   &_item {
     position: relative;
 
-    &:not(.is-show) { display: none; }
+    &:not(.is-active) { display: none; }
 
     @include pc {
       // 全部の年を同じグリッドに重ねる（高さはいちばん高い年に合う）
-      &, &:not(.is-show) { display: contents; }
+      &, &:not(.is-active) { display: contents; }
       // 表示していない年は、非表示にするだけで場所は残す
-      &:not(.is-show) > * { visibility: hidden; }
+      &:not(.is-active) > * { visibility: hidden; }
     }
 
     &_top {

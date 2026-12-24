@@ -328,6 +328,7 @@ button {
   border: 0;
   padding: 0;
   margin: 0;
+  display: block;
   font: inherit;
   color: inherit;
   text-align: inherit;
@@ -339,6 +340,18 @@ time {
   display: block;
   font-family: "Space Mono", monospace;
   font-size: var(--fs-small);
+}
+
+select, input, textarea {
+  resize: vertical;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  border: none;
+  border-radius: 0;
+  background: none;
+  margin: 0;
+  padding: 0;
 }
 
 hgroup {
@@ -792,9 +805,17 @@ hgroup {
   }
 }
 
+.section {
+  padding: var(--space-section) 0;
+}
+
 .section-inner {
   position: relative;
   z-index: 1;
+}
+
+.section-content {
+  padding: 0 var(--space-inner);
 }
 
 .section-head {
@@ -920,6 +941,13 @@ hgroup {
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(80px, 50.8737864078px + 7.7669902913vw, 200px);
   font-weight: 700;
+  line-height: 1;
+  margin: 0 0 8px;
+}
+@media (width >= 1024px) {
+  .page-head hgroup h1 {
+    margin: 0;
+  }
 }
 @media (width >= 1024px) {
   .page-head hgroup p {
@@ -1002,6 +1030,25 @@ hgroup {
   color: #9d9d9d;
 }
 
+.card-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+.card-thumb img {
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  filter: grayscale(1);
+  transition: scale 0.4s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:is(:hover, :focus-visible) .card-thumb img {
+    scale: 1.08;
+    filter: grayscale(0);
+  }
+}
 .btn-next {
   display: flex;
   flex-direction: row;
@@ -1157,11 +1204,6 @@ hgroup {
   transform: rotate(180deg);
 }
 
-.live_inner {
-  position: relative;
-  max-width: none;
-  padding: 0;
-}
 .live_video {
   position: relative;
   height: 100vh;
@@ -1255,10 +1297,10 @@ hgroup {
   }
 }
 
-.contact_inner {
+.contact-banner_inner {
   padding: 0 var(--space-inner);
 }
-.contact a {
+.contact-banner a {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -1268,10 +1310,10 @@ hgroup {
   padding: clamp(48px, 38.2912621359px + 2.5889967638vw, 88px) clamp(20px, 13.2038834951px + 1.8122977346vw, 48px);
   isolation: isolate;
 }
-.contact a > * {
+.contact-banner a > * {
   z-index: 2;
 }
-.contact a::before, .contact a::after {
+.contact-banner a::before, .contact-banner a::after {
   content: "";
   width: 100%;
   height: 100%;
@@ -1282,7 +1324,7 @@ hgroup {
   pointer-events: none;
   transition: width 0.4s cubic-bezier(0.76, 0, 0.24, 1), height 0.4s cubic-bezier(0.76, 0, 0.24, 1);
 }
-.contact a::before {
+.contact-banner a::before {
   z-index: -1;
   background-position: center;
   background-size: cover;
@@ -1292,38 +1334,38 @@ hgroup {
   opacity: 1;
   filter: grayscale(1);
 }
-.contact a::after {
+.contact-banner a::after {
   background: #0accac;
   mix-blend-mode: color;
   opacity: 0;
 }
 @media (hover: hover) and (pointer: fine) {
-  .contact a:hover::before, .contact a:hover::after, .contact a:focus-visible::before, .contact a:focus-visible::after {
+  .contact-banner a:hover::before, .contact-banner a:hover::after, .contact-banner a:focus-visible::before, .contact-banner a:focus-visible::after {
     width: calc(100% - 24px);
     height: calc(100% - 24px);
   }
-  .contact a:hover::before, .contact a:focus-visible::before {
+  .contact-banner a:hover::before, .contact-banner a:focus-visible::before {
     background-color: transparent;
     background-image: url("../images/common/contact_all.webp");
     animation: contact-photo-cycle 3s steps(1) infinite;
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  .contact a:hover::before, .contact a:focus-visible::before {
+  .contact-banner a:hover::before, .contact-banner a:focus-visible::before {
     animation: none;
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  .contact a:hover::after, .contact a:focus-visible::after {
+  .contact-banner a:hover::after, .contact-banner a:focus-visible::after {
     opacity: 1;
   }
 }
-.contact h2 {
+.contact-banner h2 {
   font-family: "Space Grotesk", sans-serif;
   font-weight: 500;
   font-size: clamp(48px, 40.2330097087px + 2.071197411vw, 80px);
 }
-.contact svg {
+.contact-banner svg {
   width: clamp(56px, 46.2912621359px + 2.5889967638vw, 96px);
 }
 

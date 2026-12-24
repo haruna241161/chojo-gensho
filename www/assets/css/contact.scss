@@ -1,0 +1,136 @@
+// ==============
+// CONTACTページ
+// ==============
+
+@use 'variables' as *;
+
+.contact {
+  &_status {
+    @include flex-row;
+    border-top: $border-list;
+    padding: 0 0 fluid(48px, 64px);
+
+    li {
+      position: relative;
+      flex: 1;
+      text-align: center;
+      color: $gray-500;
+      padding: 16px 4px 0;
+
+      &.is-current {
+        color: $white;
+
+        &::before { color: $red-500; }
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        translate: 0 -50%;
+        width: 8px;
+        height: 8px;
+        background: currentColor;
+      }
+
+      p {
+        font-family: $ff-en;
+        font-size: 24px;
+      }
+
+      span { font-size: $fs-small; }
+    }
+  }
+
+  &_tabs {
+    @include flex-row(8px, $align: stretch);
+    line-height: 1.25;
+    margin: 0 0 24px;
+
+    &_btn {
+      position: relative;
+      flex: 1;
+      color: $gray-500;
+      text-align: center;
+      padding: 16px 4px;
+      isolation: isolate;
+
+      &::before {
+        @include pos-center;
+        content: "";
+        z-index: -1;
+        width: calc(100% - 8px);
+        height: calc(100% - 8px);
+        background: $red-950;
+        opacity: 0;
+      }
+
+      &.is-active {
+        color: $white;
+        &::before { opacity: 1; }
+        .bracket { color: $red-500; }
+      }
+    }
+
+    &_en {
+      font-family: $ff-en;
+      font-weight: 500;
+      font-size: 32px;
+      letter-spacing: .08em;
+    }
+
+    &_jp { margin: 0 0 4px; }
+
+    .bracket div { animation: none; }
+  }
+
+  &_form {
+    @include flex-column(16px);
+    text-transform: none;
+
+    &[hidden] { display: none; }
+  }
+
+  &_field {
+    width: 100%;
+
+    label {
+      @include flex-row(8px);
+      font-weight: 500;
+      color: $red-500;
+    }
+
+    &_en {
+      font-family: $ff-en;
+      font-size: fluid(20px, 28px);
+    }
+
+    &_ja {
+      font-size: $fs-small;
+      padding: 2px 0 0;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      border-bottom: $border-list;
+      padding: 16px 8px;
+    }
+
+    // ブラウザの自動入力（オートフィル）の色を透明に見せかける
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: $white;                // 文字色
+      caret-color: $white;                            // 入力カーソルの色
+      box-shadow: 0 0 0 1000px $black inset;
+    }
+
+    &_agree {
+      input {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}

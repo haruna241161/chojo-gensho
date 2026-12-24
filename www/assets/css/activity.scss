@@ -1,19 +1,14 @@
 @use 'variables' as *;
 
-section {
+.activity {
   scroll-margin-top: $header-h;   // headerの高さ分下げる
-  padding: $space-section 0;
 
   &:last-of-type { padding-bottom: 0; }
 
   @include pc { scroll-margin-top: $frame-w; }  // 枠の太さ分下げる
 }
 
-.play_content,
-.studio_content,
-.daily_content {
-  padding: 0 $space-inner;
-
+.section-content {
   hgroup {
     @include flex-row(8px);
     font-weight: 500;
@@ -42,23 +37,33 @@ section {
   }
 }
 
-.studio { background: $gray-950; }
+.is-studio { background: $gray-950; }
 
 .activity_list {
-  border: $border-list;
   margin: 0 0 16px;
 
   @include pc {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-
-    section.play & { grid-template-columns: repeat(2, 1fr); }
+    grid-template-columns: repeat(3, 1fr);   // playは2列、他は3列
+    .activity.is-play & { grid-template-columns: repeat(2, 1fr); }
   }
 
   li {
     border-right: $border-list;
     border-bottom: $border-list;
-    margin: -1px;
+    border-left: $border-list;
+
+    &:first-child { border-top: $border-list; }
+
+    @include pc {
+      // 1行目に上線
+      .activity.is-play &:nth-child(-n+2),
+      .activity:not(.is-play) &:nth-child(-n+3) { border-top: $border-list; }
+
+      // 左端の列以外は左線を消す（列数を変えたらここも直す）
+      .activity.is-play &:nth-child(2n),
+      .activity:not(.is-play) &:not(:nth-child(3n+1)) { border-left: none; }
+    }
 
     a {
       @include flex-column(8px);
@@ -66,18 +71,11 @@ section {
 
       @include pc { padding: fluid-pc(8px, 16px); }
 
-      @include hover-focus {
-        color: $aqua;
-
-        .activity_list_thumb img {
-          scale: 1.08;
-          filter: grayscale(0);
-        }
-      }
+      @include hover-color;
     }
   }
 
-  &_info {
+  &_meta {
     @include flex-between;
     font-family: $ff-mono;
     font-size: $fs-small;
@@ -85,22 +83,9 @@ section {
 
     p:last-of-type { @include flex-row(8px); }
   }
-
-  &_thumb {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-
-    img {
-      height: 100%;
-      filter: grayscale(1);
-      object-fit: cover;
-      transition: scale $duration-base;
-    }
-  }
 }
 
-.viewmore {
+.view-more {
   @include flex-row(fluid(12px, 16px));
   font-family: $ff-en;
   font-weight: 500;

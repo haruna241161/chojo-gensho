@@ -20,6 +20,7 @@ function scrollToOnSp(el) {
   el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
 }
 
+// ヘッダーのwidthを計算
 function initHeaderSide() {  // PC時の左ヘッダー右端位置を測り、CSS変数 --header-w に反映する
   // 基準になるヘッダー要素を取得（無ければ以降の処理は行わない）
   const header = document.querySelector('.header');
@@ -45,6 +46,7 @@ function initHeaderSide() {  // PC時の左ヘッダー右端位置を測り、C
   document.fonts?.ready.then(set);
 }
 
+// 枠 日付時刻取得
 function initClock() {
   const dateEl = document.querySelector('#js-date');
   const timeEl = document.querySelector('#js-time');
@@ -63,6 +65,7 @@ function initClock() {
   setInterval(update, 1000); // 以降1秒ごとに更新
 }
 
+// シャッフルテキスト
 function scrambleIn(links, delay = 0) {
   // GSAPかプラグインが無い、または対象のリンクが0個、または動きを減らす設定ならなら何もしない
   if (!canUse('ScrambleTextPlugin') || !links.length || reduceMotion.matches) return;
@@ -89,6 +92,7 @@ function scrambleIn(links, delay = 0) {
     });
 }
 
+// ハンバーガーメニュー
 function initMenu() {
   const btn = document.querySelector('#js-menu-btn');
   const panel = document.querySelector('#js-menu-panel');
@@ -123,6 +127,7 @@ function initMenu() {
   });
 }
 
+// セクション見出しアニメーション
 function initSectionHead() {
   if (!canUse('ScrollTrigger', 'ScrambleTextPlugin') || reduceMotion.matches) return; // 動きを減らす設定では、演出せずそのまま表示する
 
@@ -163,10 +168,11 @@ function initSectionHead() {
   });
 }
 
-function initHeadingScramble() {  // contact h2 と live a のシャッフル
+// コンタクトバナー・ライブアーカイブ シャッフルテキスト
+function initHeadingScramble() {  // contact-banner h2 と live a のシャッフル
   if (!canUse('ScrollTrigger', 'ScrambleTextPlugin') || reduceMotion.matches) return;
 
-  document.querySelectorAll('.contact h2, .live_link_label').forEach((el) => {
+  document.querySelectorAll('.contact-banner h2, .live_link_label').forEach((el) => {
     gsap.set(el, { autoAlpha: 0 });   // 発火前は隠しておく
 
     ScrollTrigger.create({
@@ -178,6 +184,7 @@ function initHeadingScramble() {  // contact h2 と live a のシャッフル
   });
 }
 
+// ライブアーカイブ パララックス
 function initParallax() {
   if (!canUse('ScrollTrigger') || reduceMotion.matches) return;
 
@@ -191,17 +198,18 @@ function initParallax() {
   });
 }
 
-function initContact() {
+// コンタクトバナー フェードイン
+function initContactBanner() {
   if (!canUse('ScrollTrigger') || reduceMotion.matches) return;
-  if (!document.querySelector('.contact a')) return;
+  if (!document.querySelector('.contact-banner a')) return;
 
-  gsap.from('.contact a', {
+  gsap.from('.contact-banner a', {
     y: 40,
     autoAlpha: 0,
     duration: .6,
     ease: 'power3.inOut',
     scrollTrigger: {
-      trigger: '.contact a',
+      trigger: '.contact-banner a',
       start: 'top 80%',
       once: true,
     },
@@ -210,6 +218,7 @@ function initContact() {
 
 // ======== TOPページ ========
 
+// ローディング画面
 function initLoading() {
   const loading = document.querySelector('.loading');
   if (!loading) return;
@@ -251,6 +260,7 @@ function initLoading() {
     }, '<');
 }
 
+// ヒーロー動画縮小
 function initHero() {
   const hero = document.querySelector('.hero');
   // ヒーローまたはGSAPが無ければ、is-first-view を外して終了
@@ -333,6 +343,7 @@ function initHero() {
       { paddingTop: () => measure().padTop, paddingLeft: () => measure().padLeft, paddingRight: () => measure().padRight }, 0);
 }
 
+// コンセプト スクロールアニメーション
 function initConcept() {
   if (!canUse('ScrollTrigger') || reduceMotion.matches || !document.querySelector('.concept')) return;
 
@@ -357,6 +368,7 @@ function initConcept() {
     }, 0.5)                       // タイムラインの先頭から0.5の位置で開始
 }
 
+// ページ送り
 function initTopMember() {
   const cards = document.querySelectorAll('.member_list > li');
   const prev = document.querySelector('#js-member-prev');
@@ -384,10 +396,11 @@ function initTopMember() {
 
 // ======== ABOUTページ ========
 
+// タブ・パネル切り替え
 function initMemberTabs() {
-  const tabs = document.querySelectorAll('.member_tabs button');
+  const tabs = document.querySelectorAll('.member_tabs_btn');
   const panels = document.querySelectorAll('.member_panel');
-  const card = document.querySelector('.member_card');
+  const card = document.querySelector('.member_panels');
   if (!card || !tabs.length || tabs.length !== panels.length) return;
 
   const select = (index, animate) => {
@@ -396,7 +409,7 @@ function initMemberTabs() {
       tab.classList.toggle('is-active', i === index);
       tab.setAttribute('aria-pressed', i === index);
     });
-    panels.forEach((panel, i) => panel.classList.toggle('is-show', i === index));
+    panels.forEach((panel, i) => panel.classList.toggle('is-active', i === index));
 
     if (!animate) return;
 
@@ -431,6 +444,7 @@ function initMemberTabs() {
   select(0);
 }
 
+// Swiper設定
 function initSounds() {
   const box = document.querySelector('.sounds_content');
   const list = box?.querySelector('.swiper-wrapper');
@@ -444,7 +458,7 @@ function initSounds() {
     originals.forEach((li) => list.append(li.cloneNode(true)));
   }
 
-  const swiper = new Swiper('.js-sounds', {
+  const swiper = new Swiper('#js-sounds', {
     slidesPerView: 'auto',
     centeredSlides: true, // アクティブなスライドをコンテナの中央に配置する
     loop: true,
@@ -496,8 +510,9 @@ function initSounds() {
   update();
 }
 
+// 活動史ページ切り替え
 function initHistory() {
-  const area = document.querySelector('.history_content');
+  const area = document.querySelector('.history .section-content');
   const years = document.querySelectorAll('.history_item'); // 0番目が一番新しい年
   const prev = document.querySelector('#js-history-prev');
   const next = document.querySelector('#js-history-next');
@@ -506,7 +521,7 @@ function initHistory() {
   let current = 0;
 
   const show = (index) => {
-    years.forEach((li, i) => li.classList.toggle('is-show', i === index));
+    years.forEach((li, i) => li.classList.toggle('is-active', i === index));
 
     if (index !== current) {
       scrollToOnSp(area);   // ← 追加（最初の表示では動かさない）
@@ -530,13 +545,46 @@ function initHistory() {
   show(0);
 }
 
-// ACTIVITYページ
+// ======== ACTIVITYページ ========
 function initViewMore() {   // viewmore：隠れている記事をすべて表示して、ボタンを消す
-  document.querySelectorAll('.viewmore').forEach((btn) => {
+  document.querySelectorAll('.view-more').forEach((btn) => {
     btn.addEventListener('click', () => {
       btn.closest('section').querySelectorAll('.activity_list > li[hidden]').forEach((li) => li.hidden = false);
       btn.remove();
       window.ScrollTrigger?.refresh(); // 高さが変わるので発火位置を測り直す
+    });
+  });
+}
+
+// ======== CONTACTページ ========
+
+// タブ切り替え
+function initContactTabs() {
+  const tabs = document.querySelectorAll('.contact_tabs_btn');
+  const forms = document.querySelectorAll('.contact_form');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      // btn === tab → このボタンが押されたボタンか調べる
+      // setAttribute → ↑の答えをボタンに書き込み
+      tabs.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn === tab);
+        btn.classList.toggle('is-active', btn === tab);
+      });
+      // .hidden = ... → true なら隠し、false なら表示、!== → 同じではない
+      forms.forEach((form) => form.hidden = form.id !== 'form-' + tab.dataset.tabs);
+    });
+  });
+}
+
+// プライバシーポリシーに同意する
+function initContactAgree() {
+  document.querySelectorAll('.contact_form').forEach((form) => {
+    const agree = form.querySelector('.contact_field_agree input');
+    const submitBtn = form.querySelector('.btn-next');
+
+    agree.addEventListener('change', () => {
+      submitBtn.disabled = !agree.checked;
     });
   });
 }
@@ -552,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSectionHead();
   initHeadingScramble();
   initParallax();
-  initContact();
+  initContactBanner();
 
   // TOPページ
   initHero();
@@ -566,4 +614,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ACTIVITYページ
   initViewMore();
+
+  // CONTACTページ
+  initContactTabs();
+  initContactAgree();
 });

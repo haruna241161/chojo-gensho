@@ -1,0 +1,52 @@
+@use 'variables' as *;
+
+.disco {
+  &_inner { padding: 0 $space-inner; }
+
+  &_list {
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include pc { grid-template-columns: repeat(3, 1fr); }
+
+    li {
+      border-right: $border-list;
+      border-bottom: $border-list;
+      border-left: $border-list;
+
+      @include tablet {
+        &:nth-child(-n+2) { border-top: $border-list; }
+        &:nth-child(2n) { border-left: none; }
+      }
+      @include pc {
+        &:nth-child(-n+3) { border-top: $border-list; }
+        &:nth-child(3n) { border-left: none; }
+      }
+
+      &:first-child { border-top: $border-list; }
+    }
+
+    &_info {
+      padding: fluid(12px, 16px);
+
+      @include pc { padding: fluid-pc(12px, 24px); }
+
+      h2 {
+        line-height: 1.25;
+        margin: 0 0 fluid(8px, 16px);
+
+        @include pc {
+          font-size: fluid-pc(20px, 24px);
+          margin: 0 0 fluid-pc(8px, 16px);
+        }
+      }
+
+      p {
+        @include flex-between;
+        flex-wrap: wrap;
+        font-size: fluid(12px, 14px);
+      }
+    }
+  }
+}
